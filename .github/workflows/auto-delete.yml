@@ -1,0 +1,67 @@
+
+name: Auto Delete Expired Mock Tests
+
+on:
+  schedule:
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find Expired HTML Tests
+        id: find
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          now=$(date -u +%s)
+          expired_file=$(mktemp)
+
+          while IFS= read -r -d '' file; do
+            last_commit=$(git log -1 --format=%ct -- "$file")
+
+            if [[ -n "$last_commit" ]] && (( now - last_commit >= 1296000 )); then
+              printf '%s\n' "$file" >> "$expired_file"
+              echo "Expired: $file"
+            fi
+          done < <(git ls-files -z -- '*.html')
+
+          if [[ ! -s "$expired_file" ]]; then
+            echo "No expired tests found."
+            rm -f "$expired_file"
+            exit 0
+          fi
+
+          echo "expired_file=$expired_file" >> "$GITHUB_ENV"
+
+      - name: Remove Expired Tests From Git History
+        if: env.expired_file != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          pip install git-filter-repo
+
+          git filter-repo --force \
+            --paths-from-file "$expired_file" \
+            --invert-paths
+
+          git remote add origin \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          git push --force origin \
+            "HEAD:refs/heads/${DEFAULT_BRANCH}"
