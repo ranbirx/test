@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ग्रुप D भौतिकी रिवीजन</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef4f8;--card:#fff;--ink:#12283a;--a:#0b7a75;--b:#d1495b;--y:#b97900;--line:#c8d8e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2430;--card:#17323f;--ink:#e8f1ee;--a:#5ed3c6;--b:#ff8a8f;--y:#ffd166;--line:#2e5061}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Hind,sans-serif}
+header,main{max-width:640px;margin:auto;padding:12px}
+h1,h2{font-family:'Baloo 2',Hind,sans-serif;line-height:1.3;margin:4px 0}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px;z-index:2;border-bottom:1px solid var(--line)}
+nav a,button{white-space:nowrap;border:1px solid var(--a);border-radius:20px;padding:5px 12px;color:var(--a);background:var(--card);text-decoration:none;font:inherit}
+section{background:var(--card);border-radius:14px;padding:14px;margin-bottom:16px;scroll-margin-top:60px;border-top:5px solid var(--a)}
+ul{padding-left:20px;margin:8px 0}b{color:var(--y)}
+canvas{width:100%;touch-action:pan-y;border:1px dashed var(--line);border-radius:10px}
+input{width:100%;accent-color:var(--b)}output{display:block;font-weight:600;color:var(--a)}
+#wa{position:sticky;top:0;z-index:3;display:block;height:48px;line-height:48px;text-align:center;background:#1565d8;color:#fff;font-weight:600;text-decoration:none}
+nav{top:48px}section{scroll-margin-top:110px}
+#wa{overflow:hidden;white-space:nowrap}#wa span{display:block;width:100%;animation:run 8s linear infinite}
+@keyframes run{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+#wa span{display:inline-block;width:max-content;animation:run 25s linear infinite}#wa i{font-style:normal;padding-right:28px}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#wa{display:flex;justify-content:center;align-items:center;gap:12px;background:#0b7d3e}
+#wa em{font-style:normal;line-height:1;padding:8px 14px;border-radius:20px;background:#fff;color:#0b7d3e;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.end{max-width:616px;margin:0 auto 24px;padding:18px 12px;text-align:center}.end a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:24px;background:#0b7d3e;color:#fff;text-decoration:none;font-weight:600}
+@media(prefers-reduced-motion:reduce){#wa em{animation:none}}
+.end a{display:inline-flex;align-items:center;gap:10px}.end em{font-style:normal;line-height:1;padding:8px 14px;border-radius:20px;background:#fff;color:#0b7d3e;animation:pulse 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.end em{animation:none}}
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head><body>
+<a id="wa" href="https://whatsapp.com/channel/0029Vb97ueGDjiOiBLvvLK0W" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="padding:0;font-size:1.4em;vertical-align:middle" aria-hidden="true"></i> WhatsApp Channel <em>Follow करें</em></a>
+<header><h1>ग्रुप D भौतिकी रिवीजन</h1>
+<p>डायग्राम पर उंगली दाएँ-बाएँ खिसकाइए या स्लाइडर चलाइए।</p>
+</header>
+<main id="m"></main>
+<div class="end"><b>ऐसे और नोट्स चाहिए?</b><br><a href="https://whatsapp.com/channel/0029Vb97ueGDjiOiBLvvLK0W" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="padding:0;font-size:1.4em;vertical-align:middle" aria-hidden="true"></i> WhatsApp Channel <em>Follow करें</em></a></div>
+<script>
+const T=[
+['मात्रक','7 मूल मात्रक: <b>m, kg, s, A, K, mol, cd</b>|प्रकाश वर्ष मापता है <b>दूरी</b>|1 Å = <b>10⁻¹⁰ m</b>|सदिश: <b>वेग, बल, संवेग, भार</b>|अदिश: <b>चाल, द्रव्यमान, कार्य</b>'],
+['बल और गति','पहला नियम: <b>जड़त्व</b>|दूसरा नियम: <b>F = ma</b>|तीसरा नियम: <b>क्रिया-प्रतिक्रिया</b> (रॉकेट)|संवेग = <b>mv</b>|v = <b>u + at</b>; s = <b>ut + ½at²</b>; v² = <b>u² + 2as</b>','f'],
+['घर्षण','गति का <b>विरोध</b> करता है|क्रम: <b>स्थैतिक > सर्पी > लोटनिक</b>|घटाने के उपाय: <b>स्नेहक, बॉल बेयरिंग</b>|टायर के खाँचे घर्षण <b>बढ़ाते</b> हैं'],
+['गुरुत्वाकर्षण','F = <b>Gm₁m₂/r²</b>|G = <b>6.67×10⁻¹¹</b>|g ध्रुव पर <b>अधिकतम</b>, केंद्र पर <b>शून्य</b>|चाँद पर भार <b>1/6</b>|पलायन वेग <b>11.2 km/s</b>','g'],
+['कार्य, ऊर्जा, शक्ति','W = <b>Fs cosθ</b>|लंबवत बल का कार्य <b>शून्य</b>|KE = <b>½mv²</b>; PE = <b>mgh</b>|1 HP = <b>746 W</b>|1 यूनिट = <b>3.6×10⁶ J</b>','w'],
+['दाब','P = <b>F/A</b>, मात्रक <b>पास्कल</b>|द्रव दाब = <b>hρg</b>|हाइड्रोलिक ब्रेक: <b>पास्कल का नियम</b>|तैरना: <b>आर्किमिडीज़</b>|ऊँचाई पर वायुदाब <b>घटता</b> है','p'],
+['ऊष्मा','K = <b>°C + 273.15</b>|°C = °F होता है <b>−40</b> पर|पानी का घनत्व अधिकतम <b>4°C</b> पर|ठोस: <b>चालन</b>, द्रव-गैस: <b>संवहन</b>, सूर्य से: <b>विकिरण</b>|प्रेशर कुकर में क्वथनांक <b>बढ़ता</b> है','h'],
+['तरंग और ध्वनि','v = <b>fλ</b>|ध्वनि <b>निर्वात</b> में नहीं चलती|चाल: <b>ठोस > द्रव > गैस</b>|श्रव्य: <b>20–20,000 Hz</b>|तारत्व: <b>आवृत्ति</b>; प्रबलता: <b>आयाम</b>|प्रतिध्वनि की न्यूनतम दूरी <b>17.2 m</b>','s'],
+['प्रकाश','चाल <b>3×10⁸ m/s</b>|f = <b>R/2</b>|P = <b>1/f</b> डायोप्टर|निकट दृष्टि: <b>अवतल लेंस</b>; दूर दृष्टि: <b>उत्तल लेंस</b>|नीला आकाश: <b>प्रकीर्णन</b>|हीरा, फ़ाइबर: <b>पूर्ण आंतरिक परावर्तन</b>','l'],
+['विद्युत धारा','V = <b>IR</b>|श्रेणी: <b>R₁+R₂</b>|समांतर: <b>1/R = 1/R₁+1/R₂</b>|P = <b>VI</b>; H = <b>I²Rt</b>|अमीटर <b>श्रेणी</b> में, वोल्टमीटर <b>समांतर</b> में','c'],
+['चुंबकत्व','क्षेत्र रेखाएँ बाहर <b>N से S</b>|धारा का चुंबकीय प्रभाव: <b>ऑर्स्टेड</b>|प्रेरण: <b>फ़ैराडे</b>|बायाँ हाथ: <b>मोटर</b>; दायाँ हाथ: <b>जनित्र</b>|भारत में AC: <b>50 Hz</b>','b'],
+['ऊर्जा के स्रोत','नवीकरणीय: <b>सौर, पवन, जल</b>|बायोगैस में मुख्य: <b>मीथेन</b>|सोलर सेल: <b>सिलिकॉन</b>|सूर्य: <b>संलयन</b>; रिएक्टर: <b>विखंडन</b>'],
+['उपकरण','वायुदाब: <b>बैरोमीटर</b>|आर्द्रता: <b>हाइग्रोमीटर</b>|दूध की शुद्धता: <b>लैक्टोमीटर</b>|हवा की चाल: <b>एनीमोमीटर</b>|भूकंप: <b>सिस्मोग्राफ़</b>|रक्तदाब: <b>स्फिग्मोमैनोमीटर</b>'],
+['आविष्कार और खोज','टेलीफ़ोन: <b>ग्राहम बेल</b>|रेडियो: <b>मार्कोनी</b>|टीवी: <b>बेयर्ड</b>|X-किरण: <b>रॉन्टजन</b>|रेडियोधर्मिता: <b>बेकरेल</b>|इलेक्ट्रॉन: <b>थॉमसन</b>; न्यूट्रॉन: <b>चैडविक</b>|रमन नोबेल: <b>1930</b>']];
+const E=[
+`भौतिक राशि: जिसे मापा जा सके; मात्रक: माप का निश्चित मानक
+व्युत्पन्न मात्रक: बल न्यूटन, कार्य जूल, शक्ति वाट, दाब पास्कल
+आवेश कूलॉम, आवृत्ति हर्ट्ज़, प्रतिरोध ओम, क्षमता (लेंस) डायोप्टर
+1 प्रकाश वर्ष = 9.46×10¹⁵ m; 1 पारसेक = 3.26 प्रकाश वर्ष
+1 AU = 1.496×10¹¹ m; 1 nm = 10⁻⁹ m
+विस्थापन, त्वरण, आवेग भी सदिश; ऊर्जा, ताप, दूरी, चाल अदिश
+प्रश्न: ज्योति तीव्रता का मात्रक? <b>कैंडेला</b>
+प्रश्न: पारसेक किसका मात्रक है? <b>दूरी</b>`,
+`चाल = दूरी/समय; वेग = विस्थापन/समय; त्वरण = (v−u)/t
+km/h से m/s: 5/18 से गुणा (72 km/h = 20 m/s)
+बल वस्तु की अवस्था, दिशा या आकार बदल सकता है
+जड़त्व द्रव्यमान पर निर्भर: भारी वस्तु का जड़त्व अधिक
+बस अचानक चले तो यात्री पीछे, रुके तो आगे झुकते हैं
+कंबल पीटने पर धूल अलग होना: जड़त्व
+आवेग = बल × समय = संवेग परिवर्तन; कैच में हाथ पीछे करना
+क्रिया और प्रतिक्रिया अलग-अलग वस्तुओं पर लगती हैं
+संवेग संरक्षण: बंदूक का पीछे हटना, रॉकेट
+प्रश्न: 1 न्यूटन में कितने डाइन? <b>10⁵</b>`,
+`घर्षण सतह की प्रकृति और अभिलंब बल पर निर्भर, क्षेत्रफल पर लगभग नहीं
+लाभ: चलना, लिखना, ब्रेक लगाना, माचिस जलाना
+हानि: घिसावट, ऊष्मा, ऊर्जा की बर्बादी
+धारारेखीय आकार हवा-पानी का कर्षण घटाता है
+प्रश्न: कैरम पर पाउडर क्यों? <b>घर्षण घटाने के लिए</b>
+प्रश्न: सबसे कम घर्षण? <b>लोटनिक</b> (दिए तीनों में)`,
+`दूरी आधी करने पर बल 4 गुना
+G सार्वत्रिक नियतांक; पहली बार मापन कैवेंडिश के प्रयोग से
+g = GM/R², ऊँचाई और गहराई दोनों में घटता है
+द्रव्यमान (kg) हर जगह समान; भार (N) बदलता है
+कक्षीय वेग लगभग 7.9 km/s; चाँद का पलायन वेग 2.4 km/s
+भू-स्थिर उपग्रह: लगभग 36,000 km, 24 घंटे
+केप्लर: कक्षा दीर्घवृत्त, समान समय में समान क्षेत्रफल, T² ∝ r³
+प्रश्न: उपग्रह में भारहीनता क्यों? <b>मुक्त पतन</b>`,
+`ऊर्जा = कार्य करने की क्षमता
+KE = p²/2m; वेग दोगुना तो KE चार गुना
+तनी कमान, दबी स्प्रिंग, बाँध का पानी: स्थितिज ऊर्जा
+ऊर्जा न बनती है, न नष्ट होती है
+मोटर: विद्युत→यांत्रिक; जनित्र: यांत्रिक→विद्युत
+माइक: ध्वनि→विद्युत; स्पीकर: विद्युत→ध्वनि
+शक्ति = कार्य/समय
+प्रश्न: वृत्तीय गति में अभिकेंद्र बल का कार्य? <b>शून्य</b>`,
+`क्षेत्रफल कम तो दाब अधिक: कील, सुई, तेज़ चाकू
+ऊँट के चौड़े पैर दाब घटाते हैं
+द्रव दाब गहराई और घनत्व पर निर्भर, बर्तन के आकार पर नहीं
+इसलिए बाँध नीचे से मोटा होता है
+1 atm = 76 cm पारा = 1.013×10⁵ Pa
+उत्प्लावन बल = हटाए गए द्रव का भार
+आपेक्षिक घनत्व का कोई मात्रक नहीं
+प्रश्न: बैरोमीटर का पारा अचानक गिरे? <b>तूफ़ान</b>`,
+`ऊष्मा ऊर्जा है, अधिक ताप से कम ताप की ओर बहती है
+C/5 = (F−32)/9; परम शून्य −273.15°C
+मानव ताप 37°C = 98.6°F
+Q = mcΔT; पानी की विशिष्ट ऊष्मा अधिक, इसलिए रेडिएटर में
+बर्फ़ की गुप्त ऊष्मा 80, भाप की 540 कैलोरी/ग्राम
+भाप उबलते पानी से अधिक जलाती है
+वाष्पीकरण से ठंडक: घड़ा, पसीना
+ऊर्ध्वपातन: कपूर, नौसादर
+रेल पटरी में खाली जगह: ऊष्मीय प्रसार
+प्रश्न: थर्मस में चाँदी की परत क्यों? <b>विकिरण रोकने के लिए</b>`,
+`तरंग ऊर्जा ले जाती है, पदार्थ नहीं
+ध्वनि यांत्रिक, अनुदैर्ध्य तरंग: संपीडन और विरलन
+अनुप्रस्थ तरंग में शृंग और गर्त; T = 1/f
+हवा में चाल लगभग 344 m/s (22°C), पानी में लगभग 1500 m/s
+ताप और आर्द्रता बढ़े तो चाल बढ़ती है
+प्रबलता का मात्रक डेसिबल
+अवश्रव्य 20 Hz से कम; पराश्रव्य 20,000 Hz से अधिक
+चमगादड़ पराश्रव्य तरंग से रास्ता पहचानता है
+SONAR गहराई = चाल × समय / 2
+स्पेक्ट्रम: रेडियो, माइक्रोवेव, अवरक्त, दृश्य, पराबैंगनी, X, गामा
+प्रश्न: TV रिमोट में? <b>अवरक्त किरण</b>`,
+`आपतन कोण = परावर्तन कोण
+समतल दर्पण: आभासी, सीधा, बराबर प्रतिबिंब
+दर्पण: 1/v+1/u=1/f; लेंस: 1/v−1/u=1/f
+अवतल दर्पण: दंत चिकित्सक, हेडलाइट; उत्तल: वाहन का साइड मिरर
+अपवर्तनांक n = c/v; पानी 1.33, काँच 1.5, हीरा 2.42
+उत्तल लेंस की क्षमता धनात्मक, अवतल की ऋणात्मक
+VIBGYOR: बैंगनी सबसे अधिक मुड़ता है, लाल सबसे कम
+खतरे का सिग्नल लाल: प्रकीर्णन सबसे कम
+इंद्रधनुष: अपवर्तन, विक्षेपण, आंतरिक परावर्तन
+तारों का टिमटिमाना: वायुमंडलीय अपवर्तन
+जरा दृष्टि: बाइफ़ोकल; अबिंदुकता: बेलनाकार लेंस
+प्रश्न: सामान्य आँख का निकट बिंदु? <b>25 cm</b>`,
+`I = Q/t (एम्पियर); V = W/Q (वोल्ट)
+1 कूलॉम = 6.25×10¹⁸ इलेक्ट्रॉन
+R = ρl/A: लंबा तार अधिक, मोटा तार कम प्रतिरोध
+प्रतिरोधकता पदार्थ और ताप पर निर्भर
+सबसे अच्छा चालक चाँदी; अर्धचालक सिलिकॉन, जर्मेनियम
+घरों में उपकरण समांतरक्रम में, 220 V
+फ़्यूज़ लाइव तार में, कम गलनांक वाला
+हीटर में नाइक्रोम, बल्ब में टंगस्टन; अर्थ तार हरा
+प्रश्न: 100 W बल्ब 10 घंटे में? <b>1 यूनिट</b>`,
+`समान ध्रुव प्रतिकर्षण, विपरीत आकर्षण
+अकेला ध्रुव संभव नहीं; क्षेत्र रेखाएँ कभी नहीं कटतीं
+चुंबकीय पदार्थ: लोहा, निकल, कोबाल्ट
+दायाँ अंगूठा नियम: अंगूठा धारा, उंगलियाँ क्षेत्र
+परिनालिका छड़ चुंबक जैसी; विद्युत घंटी में विद्युत चुंबक
+ट्रांसफ़ॉर्मर सिर्फ़ AC पर काम करता है
+AC→DC: रेक्टिफ़ायर; DC→AC: इन्वर्टर`,
+`अनवीकरणीय: कोयला, पेट्रोलियम, प्राकृतिक गैस
+अच्छा ईंधन: उच्च ऊष्मीय मान, कम धुआँ, सस्ता
+हाइड्रोजन का ऊष्मीय मान सबसे अधिक
+LPG: ब्यूटेन-प्रोपेन; CNG: मुख्यतः मीथेन
+सोलर कुकर: काली सतह, काँच का ढक्कन, अवतल परावर्तक
+मंदक: भारी जल, ग्रेफ़ाइट; नियंत्रक छड़: कैडमियम, बोरॉन
+पहला रिएक्टर: अप्सरा (1956); पहला परमाणु बिजलीघर: तारापुर (1969)`,
+`अमीटर: धारा; वोल्टमीटर: विभवांतर; गैल्वेनोमीटर: सूक्ष्म धारा
+मैनोमीटर: गैस दाब; हाइड्रोमीटर: आपेक्षिक घनत्व
+अल्टीमीटर: ऊँचाई; फ़ैदोमीटर: समुद्र की गहराई
+ओडोमीटर: तय दूरी; स्पीडोमीटर: चाल
+पायरोमीटर: बहुत ऊँचा ताप
+पेरिस्कोप: पनडुब्बी से सतह देखना
+स्टेथोस्कोप: हृदय की ध्वनि सुनना`,
+`डायनामो: फ़ैराडे; विद्युत सेल: वोल्टा; बल्ब: एडिसन
+बैरोमीटर: टॉरिसेली; डायनामाइट: अल्फ्रेड नोबेल
+भाप इंजन में सुधार: जेम्स वाट; हवाई जहाज़: राइट बंधु
+स्टेथोस्कोप: रेने लैनेक; WWW: टिम बर्नर्स-ली
+प्रोटॉन: रदरफ़ोर्ड; सापेक्षता: आइंस्टीन
+जे.सी. बोस: क्रेस्कोग्राफ़; एस.एन. बोस: बोसॉन
+होमी भाभा: परमाणु कार्यक्रम; विक्रम साराभाई: अंतरिक्ष कार्यक्रम`];
+// स्लाइडर: [नाम, न्यूनतम, अधिकतम, शुरू]
+const S={f:[['बल N',1,50,20],['द्रव्यमान kg',1,10,5]],g:[['दूरी r (गुना)',1,4,1]],w:[['कोण θ',0,180,30]],p:[['गहराई m',0,20,5]],h:[['ताप °C',-40,100,37]],s:[['आवृत्ति',1,8,3],['आयाम',10,60,35]],l:[['वस्तु की दूरी (f = 60)',20,220,160]],c:[['वोल्ट V',1,24,12],['प्रतिरोध Ω',1,24,6]],b:[['धारा (− उल्टी दिशा)',-5,5,3]]};
+let C,W,A;
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n);
+function line(x,y,X,Y,c='ink',w=2){C.strokeStyle=col(c);C.lineWidth=w;C.beginPath();C.moveTo(x,y);C.lineTo(X,Y);C.stroke()}
+function arrow(x,y,X,Y,c='b'){line(x,y,X,Y,c,3);let a=Math.atan2(Y-y,X-x);for(let d of[-.5,.5])line(X,Y,X-9*Math.cos(a+d),Y-9*Math.sin(a+d),c,3)}
+function dot(x,y,r,c){C.fillStyle=col(c);C.beginPath();C.arc(x,y,r,0,7);C.fill()}
+function text(s,x,y){C.fillStyle=col('ink');C.font='14px Hind';C.fillText(s,x,y)}
+const D={
+f([F,m],t){let a=F/m,x=20+(a*t*t*4)%230,s=24+m*3;C.fillStyle=col('a');C.fillRect(x,130-s,s,s);line(0,131,340,131);arrow(x+s,130-s/2,x+s+F*1.2,130-s/2);return`a = F/m = ${a.toFixed(1)} m/s²`},
+g([r]){let x=60+r*65,F=1/r/r;dot(60,90,30,'a');dot(x,90,14,'y');arrow(92,90,92+F*35,90);arrow(x-16,90,x-16-F*35,90);return`दूरी ${r} गुना, तो बल 1/${r*r}`},
+w([q]){let a=q*Math.PI/180;line(0,130,340,130);C.fillStyle=col('a');C.fillRect(145,100,50,30);arrow(170,115,170+90*Math.cos(a),115-90*Math.sin(a));arrow(100,155,240,155,'y');text('विस्थापन',145,175);return`cos ${q}° = ${Math.cos(a).toFixed(2)}, कार्य ${q<90?'धनात्मक':q>90?'ऋणात्मक':'शून्य'}`},
+p([h]){C.fillStyle=col('a');C.globalAlpha=.3;C.fillRect(60,20,220,160);C.globalAlpha=1;let y=20+h*8;dot(170,y,8,'y');let n=5+h*3;arrow(170-n-10,y,160,y);arrow(180+n,y,180,y);arrow(170,y-n-10,170,y-10);arrow(170,y+n+10,170,y+10);return`पानी का दाब hρg = ${h*9800} Pa`},
+h([c]){C.fillStyle=col('line');C.fillRect(160,20,20,140);let y=150-(c+40)*.9;C.fillStyle=col('b');C.fillRect(160,y,20,165-y);dot(170,170,18,'b');return`${c}°C = ${(c*9/5+32).toFixed(1)}°F = ${(c+273.15).toFixed(2)} K`},
+s([f,a],t){for(let x=0;x<340;x+=4)dot(x,80+a*Math.sin(x*f/54-t*f*2),2.5,'a');for(let i=0;i<60;i++){let x=i*6;x+=a/6*Math.sin(x*f/54-t*f*2);line(x,160,x,185,'y',1.5)}text('ऊपर अनुप्रस्थ, नीचे अनुदैर्ध्य',80,15);return`आवृत्ति बढ़ाइए: तरंगदैर्ध्य λ घटती है`},
+l([u]){const P=300,y=100,h=35;line(0,y,340,y);line(P,20,P,180,'a',5);dot(P-60,y,4,'y');dot(P-120,y,4,'y');text('F',P-65,y+18);text('C',P-125,y+18);arrow(P-u,y,P-u,y-h,'a');if(u==60)return'वस्तु F पर: प्रतिबिंब अनंत पर';let v=u*60/(u-60),m=-v/u,X=P-v,Y=y-m*h;line(P-u,y-h,P,y-h,'y');line(P,y-h,X,Y,'y');line(P-u,y-h,P,y,'b');line(P,y,X,Y,'b');arrow(X,y,X,Y);return u>120?'वास्तविक, उल्टा, छोटा':u==120?'C पर: वास्तविक, उल्टा, बराबर':u>60?'वास्तविक, उल्टा, बड़ा':'आभासी, सीधा, बड़ा'},
+c([V,R],t){let I=V/R;C.strokeStyle=col('ink');C.lineWidth=3;C.strokeRect(50,40,240,120);C.fillStyle=col('card');C.fillRect(140,30,60,20);C.fillRect(150,145,40,30);for(let i=0;i<6;i++)line(140+i*10,40,145+i*10,i%2?50:30,'b');line(160,145,160,175);line(180,152,180,168,'ink',6);C.globalAlpha=Math.min(1,I/8);dot(290,100,28,'y');C.globalAlpha=1;dot(290,100,10,'y');for(let i=0;i<18;i++){let d=(i*40+t*I*20)%720;let[x,y]=d<240?[50+d,40]:d<360?[290,d-200]:d<600?[650-d,160]:[50,760-d];dot(x,y,4,'a')}return`I = V/R = ${I.toFixed(2)} A, शक्ति = ${(V*I).toFixed(1)} W`},
+b([I],t){dot(170,100,14,'y');text(I>0?'•':I<0?'×':'0',166,105);for(let r of[35,60,85]){C.strokeStyle=col('a');C.beginPath();C.arc(170,100,r,0,7);C.stroke();for(let k=0;k<4;k++){let q=k*1.57-t*I*30/r,d=-Math.sign(I);if(I)arrow(170+r*Math.cos(q),100+r*Math.sin(q),170+r*Math.cos(q+d*14/r),100+r*Math.sin(q+d*14/r))}}return I?`धारा ${I>0?'आपकी ओर: क्षेत्र वामावर्त':'अंदर की ओर: क्षेत्र दक्षिणावर्त'}`:'धारा नहीं, क्षेत्र नहीं'}};
+const sims=[];
+T.forEach(([h,p,k],i)=>{let s=document.createElement('section');s.id='s'+i;s.innerHTML=`<h2>${h}</h2><ul><li>${p.split('|').join('<li>')}</ul>`;s.insertAdjacentHTML('beforeend','<h3>विस्तार से</h3><ul><li>'+E[i].split('\n').join('<li>')+'</ul>');m.append(s);if(!k)return;
+s.insertAdjacentHTML('beforeend',`<canvas width="340" height="200"></canvas><output></output>`+S[k].map(a=>`<label>${a[0]}<input type="range" min="${a[1]}" max="${a[2]}" value="${a[3]}"></label>`).join(''));
+let c=s.querySelector('canvas'),I=[...s.querySelectorAll('input')];
+const drag=e=>{let r=c.getBoundingClientRect(),q=(e.clientX-r.left)/r.width,a=I[0];if(k=='l')q=(300-q*340-a.min)/(a.max-a.min);a.value=+a.min+q*(a.max-a.min)};
+c.onpointerdown=drag;c.onpointermove=e=>e.buttons&&drag(e);sims.push({c,I,k,o:s.querySelector('output')})});
+(function loop(ms=0){for(let s of sims){let r=s.c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;C=s.c.getContext('2d');C.clearRect(0,0,340,200);let v=D[s.k](s.I.map(i=>+i.value),ms/1000);if(s.o.textContent!=v)s.o.textContent=v}requestAnimationFrame(loop)})();
+</script></body></html>
